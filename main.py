@@ -1,7 +1,7 @@
 from tkinter import *
 from tkinter import ttk
 
-from const import SHAPES, ACTIONS
+from const import SHAPES, ACTIONS, SPEED
 
 from store import Store
 
@@ -21,7 +21,7 @@ class Main:
             root, 
             SHAPES, 
             ACTIONS,
-            store=self.store
+            self.store
         )
 
         # Canvas 
@@ -32,7 +32,8 @@ class Main:
         self._render = Render(
             root=root,
             canvas=self.canvas, 
-            store=self.store
+            store=self.store,
+            speed=SPEED
         )
 
 

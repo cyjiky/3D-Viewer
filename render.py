@@ -4,11 +4,12 @@ from tkinter import ttk
 from math_3d import Vector3
 
 class Render(Vector3):
-    def __init__(self, root, canvas, store):
+    def __init__(self, root, canvas, store, speed: int | None = None):
         super().__init__()
         self.root = root
         self.canvas = canvas
         self.store = store
+        self.speed = speed
 
         self.angle_x = 0
         self.angle_y = 0
@@ -56,4 +57,4 @@ class Render(Vector3):
             self.angle_z += 1
 
         self._draw()
-        self.root.after(50, self._animate)
+        self.root.after(self.speed, self._animate)
