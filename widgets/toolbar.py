@@ -27,16 +27,31 @@ class Toolbar:
             "indicatoron": False,
         }
         self.menu_style = {
-            'bg': "#303440",
-            'fg': "#f0f0f5",
-            'activebackground': "#444a5a",
-            'activeforeground': "#ffffff",
-            'highlightthickness': 0,
-            'relief': FLAT,
-            'indicatoron': False,
-            'font': ("Segoe UI", 10, "bold"),
-            'width': 10,
-            'cursor': "hand2"
+            "bg": "#252934",
+            "fg": "#ffffff",
+            "activebackground": "#363c4d",
+            "activeforeground": "#ffffff",
+            "highlightthickness": 1,
+            "highlightbackground": "#3e4556",
+            "highlightcolor": "#2d7dd2",
+            "relief": FLAT,
+            "indicatoron": False,
+            "font": ("Segoe UI", 10, "bold"),
+            "padx": 12,
+            "pady": 4,
+            "width": 11,
+            "anchor": "w",
+            "cursor": "hand2",
+        }
+        self.menu_dropdown_style = {
+            "tearoff": 0,
+            "bg": "#252934",
+            "fg": "#e2e6f0",
+            "activebackground": "#2d7dd2",
+            "activeforeground": "#ffffff",
+            "selectcolor": "#2d7dd2",
+            "relief": SOLID,
+            "font": ("Segoe UI", 10),
         }
 
         self.main_fnc()
@@ -49,7 +64,7 @@ class Toolbar:
     def build_menu(self, root, *args):
         shape_menu = OptionMenu(root, self.curr_tool, *args)
         shape_menu.config(**self.menu_style)
-        shape_menu["menu"].config(bg="#303440", fg="#f0f0f5", font=("Segoe UI", 10))
+        shape_menu["menu"].config(**self.menu_dropdown_style)
         shape_menu.pack(side=LEFT, padx=(0, 8))
 
     def main_fnc(self) -> None:
