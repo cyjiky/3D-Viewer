@@ -2,6 +2,9 @@ from tkinter import *
 from tkinter import ttk
 
 from const import SHAPES, ACTIONS
+
+from store import Store
+
 from widgets.toolbar import Toolbar
 from render import Render
 
@@ -12,13 +15,13 @@ class Main:
         self.root.geometry("800x645")
         self.root.configure(bg="#0f0f14")
 
-        self.curr_tool: StringVar = StringVar(value='---')
+        self.store = Store()
 
         self._toolbar = Toolbar(
             root, 
             SHAPES, 
             ACTIONS,
-            curr_tool=self.curr_tool
+            store=self.store
         )
 
         # Canvas 
@@ -29,19 +32,8 @@ class Main:
         self._render = Render(
             root=root,
             canvas=self.canvas, 
-            points=[], 
-            edges=[]
+            store=self.store
         )
-
-        self.curr_tool.trace_add('write', self.on_shape_change)
-        self.on_shape_change()
-
-    def on_shape_change(self, *_args):
-        shape = SHAPES.get(self.curr_tool.get())
-
-        if shape:
-            self._render.points = shape['points']
-            self._render.edges = shape['edges']
 
 
 if __name__ == "__main__":

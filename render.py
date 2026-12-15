@@ -5,12 +5,11 @@ from tkinter import ttk
 from math_3d import Vector3
 
 class Render(Vector3):
-    def __init__(self, root, canvas, points, edges):
+    def __init__(self, root, canvas, store):
         super().__init__()
         self.root = root
         self.canvas = canvas
-        self.points = points
-        self.edges = edges
+        self.store = store
 
         self.angle_x = 0
         self.angle_y = 0
@@ -22,7 +21,7 @@ class Render(Vector3):
         self.canvas.delete('all')
 
         rotated_points = []
-        for x, y, z in self.points:
+        for x, y, z in self.store.points:
             x, y, z = self.rotate_x(x, y, z, self.angle_x)
             x, y, z = self.rotate_y(x, y, z, self.angle_y)
             x, y, z = self.rotate_z(x, y, z, self.angle_z)
@@ -30,7 +29,7 @@ class Render(Vector3):
             rotated_points.append((x, y, z))
 
         projected_points = [self.project_point(x, y, z) for x, y, z in rotated_points]
-        for edge in self.edges:
+        for edge in self.store.edges:
             p1 = projected_points[edge[0]]
             p2 = projected_points[edge[1]]
 
