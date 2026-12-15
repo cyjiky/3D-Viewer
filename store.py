@@ -15,3 +15,7 @@ class Store:
     @property
     def edges(self):
         return SHAPES[self.curr_tool.get()]['edges']
+
+    @property
+    def faces(self):
+        return SHAPES[self.curr_tool.get()]['faces']
