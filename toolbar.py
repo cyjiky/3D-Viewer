@@ -1,8 +1,6 @@
 from tkinter import *
 from tkinter import ttk
 
-# from .toolbar_tip import ToolTip
-
 class Toolbar:
     def __init__(self, root, obj_arr, actions_arr, store):
         self.root = root
