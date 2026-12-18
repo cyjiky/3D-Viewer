@@ -5,7 +5,7 @@ from const import SHAPES, ACTIONS, SPEED
 
 from store import Store
 
-from widgets.toolbar import Toolbar
+from toolbar import Toolbar
 from render import Render
 
 class Main:
